@@ -3,7 +3,6 @@
 
 #include <QObject>
 #include <QWidget>
-#include <QTimer>
 #include <QThread>
 
 #include "filewatcherworker.h"
@@ -16,8 +15,10 @@ public:
     Controller(const QString &);
     ~Controller() override;
 
-public slots:
-    void operateTimer(bool checked);
+//public slots:
+//    void operateTimer(bool checked);
+
+    void setIsProcessing(bool newIsProcessing);
 
 signals:
     void handleResultsReadyCheck(const QString &);
@@ -33,7 +34,7 @@ signals:
     void operateReset();
 
 private:
-    QTimer *m_timer;
+    bool m_isProcessing{false};
     QThread *m_fileWatcherThread;
     FileWatcherWorker *m_fileWatcherWorker;
     QThread *m_processingThread;
