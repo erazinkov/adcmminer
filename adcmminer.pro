@@ -1,4 +1,4 @@
-QT       += core gui charts concurrent datavisualization
+QT       += core gui charts concurrent
 
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 
